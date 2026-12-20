@@ -230,23 +230,25 @@ export default function Admin({ items }: { items: MenuItem[] }) {
                         <strong>{i.name}</strong>
                       </div>
                     </td>
-                    <td>{categories.find((c) => c.id === i.category)?.name}</td>
-                    <td>
+                    <td data-label="القسم">
+                      {categories.find((c) => c.id === i.category)?.name}
+                    </td>
+                    <td data-label="السعر الأصلي">
                       {money(i.price)} {currency}
                     </td>
-                    <td>
+                    <td data-label="سعر العرض">
                       {i.salePrice === null
                         ? "—"
                         : `${money(i.salePrice)} ${currency}`}
                     </td>
-                    <td>
+                    <td data-label="الحالة">
                       <span
                         className={`status-chip ${i.available ? "" : "unavailable"}`}
                       >
                         {i.available ? "متاح" : "مخفي"}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="الإجراءات">
                       <div className="table-actions">
                         <button
                           aria-label={`تعديل ${i.name}`}
