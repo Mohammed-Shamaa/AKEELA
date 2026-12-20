@@ -16,3 +16,10 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   attempts integer NOT NULL DEFAULT 1,
   PRIMARY KEY (key, bucket)
 );
+CREATE TABLE IF NOT EXISTS menu_images (
+  id uuid PRIMARY KEY,
+  data bytea NOT NULL,
+  content_type text NOT NULL DEFAULT 'image/webp' CHECK (content_type = 'image/webp'),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (octet_length(data) <= 2000000)
+);

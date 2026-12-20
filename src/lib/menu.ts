@@ -31,7 +31,10 @@ export const itemSchema = z
       .string()
       .max(1000)
       .refine(
-        (v) => /^\/images\/[a-zA-Z0-9._-]+$/.test(v) || /^https:\/\//.test(v),
+        (v) =>
+          /^\/images\/[a-zA-Z0-9._-]+$/.test(v) ||
+          /^\/api\/images\/[0-9a-f-]{36}$/.test(v) ||
+          /^https:\/\//.test(v),
         "استخدم رابط صورة HTTPS أو صورة من المكتبة",
       ),
     available: z.boolean().default(true),

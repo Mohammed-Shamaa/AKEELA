@@ -128,6 +128,16 @@ test("owner can add, validate discounts, edit, hide and delete an item", async (
   let itemId: string | undefined;
   try {
     await page.getByRole("button", { name: "إضافة صنف", exact: true }).click();
+    const uploadResponse = page.waitForResponse(
+      (r) => r.url().endsWith("/api/images") && r.request().method() === "POST",
+    );
+    await page
+      .getByLabel("رفع صورة الصنف من الجهاز")
+      .setInputFiles("public/images/hummus.jpg");
+    const uploaded = await uploadResponse;
+    expect(uploaded.status()).toBe(201);
+    const imageUrl = (await uploaded.json()).url;
+    await expect(page.locator(".upload-success")).toBeVisible();
     await page.getByLabel("اسم الصنف", { exact: true }).fill(name);
     await page
       .getByLabel("وصف الصنف", { exact: true })
@@ -158,6 +168,13 @@ test("owner can add, validate discounts, edit, hide and delete an item", async (
       .fill(name);
     await expect(page.locator(".food-card")).toHaveCount(1);
     await expect(page.locator(".food-card .price")).toContainText("١٥");
+    await expect(page.locator(".food-card img")).toHaveAttribute(
+      "src",
+      imageUrl,
+    );
+    const imageResponse = await request.get(imageUrl);
+    expect(imageResponse.status()).toBe(200);
+    expect(imageResponse.headers()["content-type"]).toBe("image/webp");
     await page.goto("/admin");
     await page
       .getByRole("button", { name: `تعديل ${name}`, exact: true })
@@ -201,8 +218,19 @@ test("animated circular logo intro appears then reveals the menu", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator(".intro-mark img")).toBeVisible();
-  await expect(page.locator(".intro")).toContainText("سلسلة مطاعم عكيلة");
-  await page.waitForTimeout(750);
+  await expect(page.getByRole('heading', { name: 'سلسلة مطاعم عكيلة', exact: true })).toBeVisible();
+  await page.waitForTimeout(1700);
   await page.screenshot({ path: "artifacts/intro.png" });
   await expect(page.locator(".intro")).toHaveCount(0, { timeout: 5000 });
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+});
+test("intro can be skipped with Escape and restores scrolling", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator(".intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".intro")).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });

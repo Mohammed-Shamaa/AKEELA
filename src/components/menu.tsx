@@ -23,7 +23,7 @@ import {
   Salad,
 } from "lucide-react";
 import Link from "next/link";
-import "./intro-motion.css";
+import "./portfolio-intro.css";
 import { categories, currency, money, type MenuItem } from "@/lib/menu";
 
 const icons = {
@@ -52,14 +52,30 @@ export default function Menu({
   const [copied, setCopied] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    if (!intro) return;
+    const skip = () => setIntro(false);
+    const keyboard = (event: KeyboardEvent) => {
+      if (event.key === "Escape") skip();
+    };
     const timer = setTimeout(
-      () => setIntro(false),
+      skip,
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 100
-        : 3000,
+        : 3650,
     );
-    return () => clearTimeout(timer);
-  }, []);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", keyboard);
+    window.addEventListener("wheel", skip, { passive: true });
+    window.addEventListener("touchmove", skip, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", keyboard);
+      window.removeEventListener("wheel", skip);
+      window.removeEventListener("touchmove", skip);
+    };
+  }, [intro]);
   useEffect(() => {
     if (selected || qr) {
       dialog.current?.showModal();
@@ -115,48 +131,26 @@ export default function Menu({
     <>
       {intro && (
         <div className="intro" aria-label="أهلًا وسهلًا في مطاعم عكيلة">
-          <div className="intro-atmosphere" aria-hidden="true">
-            <i />
-            <i />
-            <i />
+          <div className="intro-glow" aria-hidden="true" />
+          <div className="intro-identity">
+            <div className="intro-mark">
+              <img src="/logo.jpg" alt="شعار مطاعم عكيلة" />
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="57" pathLength="100" />
+              </svg>
+            </div>
+            <h2 className="intro-name" aria-label="سلسلة مطاعم عكيلة">
+              {["سلسلة", "مطاعم", "عكيلة"].map((word, index) => (
+                <span key={word} aria-hidden="true">
+                  <b style={{ animationDelay: 900 + index * 115 + "ms" }}>
+                    {word}
+                  </b>
+                </span>
+              ))}
+            </h2>
+            <p className="intro-role">للمأكولات الشعبية</p>
           </div>
-          <div className="intro-orbits" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="intro-particles" aria-hidden="true">
-            {Array.from({ length: 14 }, (_, index) => (
-              <i
-                key={index}
-                style={{ "--particle": index } as React.CSSProperties}
-              />
-            ))}
-          </div>
-          <div className="intro-floating intro-floating-one" aria-hidden="true">
-            <Leaf size={24} />
-          </div>
-          <div className="intro-floating intro-floating-two" aria-hidden="true">
-            ✦
-          </div>
-          <div
-            className="intro-floating intro-floating-three"
-            aria-hidden="true"
-          >
-            <Leaf size={18} />
-          </div>
-          <div
-            className="intro-floating intro-floating-four"
-            aria-hidden="true"
-          >
-            ✧
-          </div>
-          <div className="intro-mark">
-            <img src="/logo.jpg" alt="شعار مطاعم عكيلة" />
-          </div>
-          <h2>سلسلة مطاعم عكيلة</h2>
-          <p>للمأكولات الشعبية</p>
-          <span className="intro-line" />
+          <span className="intro-progress" aria-hidden="true" />
           <button onClick={() => setIntro(false)}>
             الدخول للمنيو <ChevronLeft size={15} />
           </button>
