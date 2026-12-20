@@ -1,0 +1,139 @@
+.image-upload-field {
+  margin: 20px 0 15px;
+}
+.upload-label {
+  display: block;
+  font-size: 13px;
+  color: #5e7350;
+  margin-bottom: 10px;
+}
+.upload-zone {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border: 1px dashed #a5b78e;
+  border-radius: 9px;
+  background: #f1f5e9;
+}
+.upload-preview {
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  width: 94px;
+  height: 94px;
+  flex-shrink: 0;
+  background: #dce5ce;
+}
+.upload-preview > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.upload-preview > span {
+  position: absolute;
+  inset: 0;
+  background: #193c2780;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.upload-zone > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.upload-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.upload-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #294731;
+  color: #f3f5e9;
+  font-size: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.upload-native:focus-visible + .upload-button {
+  outline: 3px solid #a2bb73;
+  outline-offset: 3px;
+}
+.upload-button.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.upload-zone small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.8;
+  color: #8d997b;
+  margin-top: 8px;
+}
+.upload-success,
+.upload-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.upload-success {
+  color: #6c8c4d;
+}
+.upload-error {
+  color: #ae654d;
+}
+.upload-spinner {
+  animation: uploadSpin 1.2s linear infinite;
+}
+.image-link-option {
+  margin-bottom: 16px;
+  color: #869572;
+  font-size: 11px;
+}
+.image-link-option > summary {
+  cursor: pointer;
+  padding-block: 8px;
+}
+.image-link-option .form-field {
+  margin-top: 10px;
+}
+.image-link-option input {
+  font-size: 11px;
+}
+@keyframes uploadSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (max-width: 560px) {
+  .upload-zone {
+    gap: 12px;
+    padding: 12px;
+  }
+  .upload-preview {
+    width: 78px;
+    height: 89px;
+  }
+  .upload-button {
+    font-size: 11px;
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .upload-zone small {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .upload-spinner {
+    animation: none;
+  }
+}

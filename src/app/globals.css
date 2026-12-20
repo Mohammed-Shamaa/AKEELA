@@ -2586,3 +2586,60 @@ tr:last-child td {
     padding: 6px 12px;
   }
 }
+.menu-loading {
+  width: min(1180px, calc(100% - 40px));
+  margin: 30px auto;
+  padding-bottom: 30px;
+}
+.menu-loading-brand {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  color: #304c35;
+  font-size: 24px;
+  font-weight: 700;
+}
+.menu-loading-brand img {
+  border-radius: 50%;
+}
+.menu-loading-brand small {
+  display: block;
+  font-size: 12px;
+  color: #8e9a7c;
+  margin-top: 8px;
+  font-weight: 400;
+}
+.menu-loading-rule {
+  height: 45px;
+  border-block: 1px solid #d5dbc9;
+  margin: 35px 0 25px;
+}
+.menu-skeletons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.menu-skeletons > div {
+  aspect-ratio: 0.75;
+  background: linear-gradient(100deg, #e6e6d7, #f3f2e8, #e6e6d7);
+  background-size: 200% 100%;
+  border-radius: 150px 150px 5px 5px;
+  animation: menuSkeleton 2s ease-in-out infinite;
+}
+@keyframes menuSkeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 600px) {
+  .menu-skeletons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .menu-skeletons > div:last-child {
+    display: none;
+  }
+  .menu-loading {
+    margin-top: 22px;
+  }
+}
