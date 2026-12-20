@@ -23,6 +23,7 @@ import {
   Salad,
 } from "lucide-react";
 import Link from "next/link";
+import "./intro-motion.css";
 import { categories, currency, money, type MenuItem } from "@/lib/menu";
 
 const icons = {
@@ -55,7 +56,7 @@ export default function Menu({
       () => setIntro(false),
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 100
-        : 2100,
+        : 3000,
     );
     return () => clearTimeout(timer);
   }, []);
@@ -114,6 +115,42 @@ export default function Menu({
     <>
       {intro && (
         <div className="intro" aria-label="أهلًا وسهلًا في مطاعم عكيلة">
+          <div className="intro-atmosphere" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="intro-orbits" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="intro-particles" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, index) => (
+              <i
+                key={index}
+                style={{ "--particle": index } as React.CSSProperties}
+              />
+            ))}
+          </div>
+          <div className="intro-floating intro-floating-one" aria-hidden="true">
+            <Leaf size={24} />
+          </div>
+          <div className="intro-floating intro-floating-two" aria-hidden="true">
+            ✦
+          </div>
+          <div
+            className="intro-floating intro-floating-three"
+            aria-hidden="true"
+          >
+            <Leaf size={18} />
+          </div>
+          <div
+            className="intro-floating intro-floating-four"
+            aria-hidden="true"
+          >
+            ✧
+          </div>
           <div className="intro-mark">
             <img src="/logo.jpg" alt="شعار مطاعم عكيلة" />
           </div>
