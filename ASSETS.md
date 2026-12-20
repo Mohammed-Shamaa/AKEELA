@@ -2,7 +2,6 @@
 
 - `public/logo.jpg`: الشعار المرفق من صاحب المشروع.
 - خط Tajawal من Google Fonts، مرخص بـ SIL Open Font License. الحقوق: Boutros International. ملف الترخيص في `public/fonts/OFL.txt`.
-- خط Amiri من Google Fonts، مرخص بـ SIL Open Font License. ملف الترخيص في `public/fonts/AMIRI-OFL.txt`.
 - الصور توضيحية من Unsplash، وتخضع لـ [ترخيص Unsplash](https://unsplash.com/license). لا تمثل صورًا فعلية لأطباق عكيلة.
 
 | الملف                  | المصدر                                                                                   |

@@ -1,13 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { menuUrl } from "@/lib/menu";
 export default function QrPrint() {
   const [qr, setQr] = useState("");
   useEffect(() => {
     import("qrcode")
       .then((QR) =>
-        QR.toDataURL(menuUrl(window.location.origin), {
+        QR.toDataURL(window.location.origin, {
           width: 1000,
           margin: 3,
           errorCorrectionLevel: "M",

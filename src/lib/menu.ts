@@ -31,10 +31,7 @@ export const itemSchema = z
       .string()
       .max(1000)
       .refine(
-        (v) =>
-          /^\/images\/[a-zA-Z0-9._-]+$/.test(v) ||
-          /^\/api\/images\/[0-9a-f-]{36}$/.test(v) ||
-          /^https:\/\//.test(v),
+        (v) => /^\/images\/[a-zA-Z0-9._-]+$/.test(v) || /^https:\/\//.test(v),
         "استخدم رابط صورة HTTPS أو صورة من المكتبة",
       ),
     available: z.boolean().default(true),
@@ -44,8 +41,6 @@ export const itemSchema = z
     path: ["salePrice"],
   });
 export type MenuItem = z.infer<typeof itemSchema> & { id: string };
-export const menuPath = "/menu";
-export const menuUrl = (origin: string) => `${origin}${menuPath}`;
 export const currency = process.env.NEXT_PUBLIC_CURRENCY || "₪";
 export const money = (n: number) =>
   new Intl.NumberFormat("ar-JO", {

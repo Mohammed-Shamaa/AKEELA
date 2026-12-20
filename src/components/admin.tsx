@@ -2,7 +2,6 @@
 import { useRef, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import ImageUpload from "./image-upload";
 import {
   Plus,
   Pencil,
@@ -33,7 +32,6 @@ export default function Admin({ items }: { items: MenuItem[] }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [image, setImage] = useState("/images/falafel.jpg");
   const [onSale, setOnSale] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
@@ -288,14 +286,14 @@ export default function Admin({ items }: { items: MenuItem[] }) {
         ref={modal}
         className="menu-dialog"
         onCancel={(e) => {
-          if (busy || uploading) e.preventDefault();
+          if (busy) e.preventDefault();
           else setEditing(null);
         }}
         aria-label={current ? "تعديل صنف" : "إضافة صنف"}
       >
         <button
           className="dialog-close"
-          disabled={busy || uploading}
+          disabled={busy}
           onClick={() => setEditing(null)}
           aria-label="إغلاق"
         >
@@ -389,30 +387,21 @@ export default function Admin({ items }: { items: MenuItem[] }) {
                 </small>
               </label>
             )}
-            <ImageUpload
-              value={image}
-              onChange={setImage}
-              onBusyChange={setUploading}
-              disabled={busy}
-            />
-            <details className="image-link-option">
-              <summary>أو استخدم رابط صورة</summary>
-              <label className="form-field">
-                رابط صورة الصنف
-                <input
-                  name="image"
-                  type="text"
-                  value={image}
-                  onChange={(e) => setImage(e.target.value)}
-                  required
-                  maxLength={1000}
-                  dir="ltr"
-                />
-                <small>
-                  ألصق رابط صورة يبدأ بـ https:// أو اختر من المكتبة أدناه.
-                </small>
-              </label>
-            </details>
+            <label className="form-field">
+              صورة الصنف
+              <input
+                name="image"
+                type="text"
+                value={image}
+                onChange={(e) => setImage(e.target.value)}
+                required
+                maxLength={1000}
+                dir="ltr"
+              />
+              <small>
+                اختار من الصور أدناه أو ألصق رابط صورة يبدأ بـ https://
+              </small>
+            </label>
             <div className="image-options">
               {imageLibrary.map((name) => (
                 <button
@@ -445,16 +434,12 @@ export default function Admin({ items }: { items: MenuItem[] }) {
               <button
                 type="button"
                 className="secondary"
-                disabled={busy || uploading}
+                disabled={busy}
                 onClick={() => setEditing(null)}
               >
                 إلغاء
               </button>
-              <button
-                className="primary"
-                type="submit"
-                disabled={busy || uploading}
-              >
+              <button className="primary" type="submit" disabled={busy}>
                 {busy ? "جاري الحفظ…" : "حفظ الصنف"}
               </button>
             </div>
